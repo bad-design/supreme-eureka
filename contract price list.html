@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Contract Embroidery Portal & Pricing Tool</title> 
+    <style> 
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f7fafc; 
+            color: #333333; 
+            padding: 40px 20px; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+        } 
+        .portal-container { 
+            max-width: 900px; 
+            width: 100%; 
+            background: #ffffff; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            padding: 40px; 
+        } 
+        .header-container { 
+            border-bottom: 3px solid #1a365d; 
+            padding-bottom: 20px; 
+            margin-bottom: 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-end; 
+        } 
+        .title-main { 
+            font-size: 24pt; 
+            font-weight: 800; 
+            color: #1a365d; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            margin: 0; 
+        } 
+        .title-sub { 
+            font-size: 12pt; 
+            font-weight: 600; 
+            color: #4a5568; 
+            margin: 5px 0 0 0; 
+        } 
+        .header-right { 
+            text-align: right; 
+            font-size: 9.5pt; 
+            color: #4a5568; 
+            line-height: 1.5; 
+        } 
+        .callout-box { 
+            background-color: #f0f4f8; 
+            border-left: 4px solid #2b6cb0; 
+            padding: 15px 20px; 
+            margin-bottom: 30px; 
+            border-radius: 0 6px 6px 0; 
+        } 
+        .callout-box h4 { 
+            margin: 0 0 5px 0; 
+            color: #2b6cb0; 
+            font-size: 11pt; 
+            font-weight: 700; 
+        } 
+        .callout-box p { 
+            margin: 0; 
+            font-size: 9.5pt; 
+            color: #4a5568; 
+        } 
+        .section-title { 
+            font-size: 14pt; 
+            font-weight: 700; 
+            color: #1a365d; 
+            margin: 35px 0 15px 0; 
+            padding-bottom: 6px; 
+            border-bottom: 1px solid #e2e8f0; 
+        } 
+        .workspace { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 30px; 
+            background: #ffffff; 
+            margin-bottom: 20px; 
+        } 
+        @media (max-width: 768px) { 
+            .workspace { grid-template-columns: 1fr; } 
+        } 
+        .panel { 
+            background: #f8fafc; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 8px; 
+            padding: 25px; 
+        } 
+        .panel-title { 
+            font-size: 11pt; 
+            font-weight: 700; 
+            color: #2d3748; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            margin-top: 0; 
+            margin-bottom: 20px; 
+            border-bottom: 2px solid #edf2f7; 
+            padding-bottom: 8px; 
+        } 
+        .form-group { margin-bottom: 18px; } 
+        label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: 6px; 
+            font-size: 0.95rem; 
+            color: #4a5568; 
+        } 
+        input, select { 
+            width: 100%; 
+            padding: 10px 12px; 
+            border: 1px solid #cbd5e0; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            font-size: 1rem; 
+            background: #ffffff; 
+        } 
+        input:focus, select:focus { 
+            outline: none; 
+            border-color: #2b6cb0; 
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15); 
+        } 
+        .metric { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 10px; 
+            font-size: 0.95rem; 
+            color: #4a5568; 
+        } 
+        .grand-total { 
+            background: #e1f5fe; 
+            border: 1px solid #b3e5fc; 
+            padding: 20px; 
+            border-radius: 8px; 
+            text-align: center; 
+            margin-top: 20px; 
+        } 
+        .grand-total h3 { 
+            margin: 0; 
+            color: #0288d1; 
+            font-size: 12pt; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+        } 
+        .price-tag { 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            color: #01579b; 
+            margin: 8px 0; 
+        } 
+        .per-piece { 
+            font-size: 1.1rem; 
+            font-weight: 600; 
+            color: #0288d1; 
+        } 
+        .alert-text { 
+            font-size: 0.85rem; 
+            color: #d32f2f; 
+            font-weight: bold; 
+            margin-top: 8px; 
+            display: none; 
+        } 
+        table.price-grid { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-bottom: 20px; 
+        } 
+        table.price-grid th { 
+            background-color: #1a365d; 
+            color: #ffffff; 
+            font-weight: 600; 
+            font-size: 9.5pt; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            padding: 10px 12px; 
+            border: 1px solid #1a365d; 
+            text-align: left; 
+        } 
+        table.price-grid td { 
+            padding: 9px 12px; 
+            border: 1px solid #e2e8f0; 
+            font-size: 10pt; 
+        } 
+        table.price-grid tr:nth-child(even) { background-color: #f7fafc; } 
+        .text-center { text-align: center; } 
+        .font-semibold { font-weight: 600; } 
+        .info-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px; 
+            margin-top: 15px; 
+        } 
+        @media (max-width: 768px) { 
+            .info-grid { grid-template-columns: 1fr; } 
+        } 
+        .info-card { 
+            background-color: #f7fafc; 
+            border: 1px solid #edf2f7; 
+            padding: 18px; 
+            border-radius: 6px; 
+        } 
+        .info-card h4 { 
+            margin: 0 0 10px 0; 
+            color: #1a365d; 
+            font-size: 11pt; 
+            font-weight: 700; 
+            border-bottom: 2px solid #e2e8f0; 
+            padding-bottom: 6px; 
+        } 
+        .info-card ul { 
+            margin: 0; 
+            padding-left: 20px; 
+            font-size: 9.5pt; 
+            color: #4a5568; 
+            line-height: 1.6; 
+        } 
+        .info-card li { margin-bottom: 6px; } 
+    </style>
+</head>
+<body>
+<div class="portal-container"> 
+    <div class="header-container"> 
+        <div> 
+            <h1 class="title-main">Contract Embroidery</h1> 
+            <h2 class="title-sub">Interactive Wholesale Estimator</h2> 
+        </div> 
+        <div class="header-right"> 
+            <strong>Production Capacity:</strong> 13-Head Setup<br> 
+            <strong>Standard Turnaround:</strong> 7-10 Business Days<br> 
+            <strong>System Engine:</strong> Locked Shop Rates (2026) 
+        </div> 
+    </div> 
+
+    <div class="callout-box"> 
+        <h4>Absolute Order Minimum: $25.00</h4> 
+        <p>To maintain machine efficiency, any multi-piece order where the total stitch volume fees do not reach $25.00 will be rounded up to our flat $25.00 minimum shop setup fee.</p> 
+    </div> 
+
+    <div class="section-title">Live Production Estimator</div> 
+    <div class="workspace"> 
+        <div class="panel"> 
+            <div class="panel-title">Job Parameters</div> 
+            <div class="form-group"> 
+                <label for="quantity">Order Quantity (Pieces)</label> 
+                <input type="number" id="quantity" value="6" min="1" oninput="window.calculatePrice()"> 
+            </div> 
+            <div class="form-group"> 
+                <label for="stitches">Stitch Count (Per Piece)</label> 
+                <input type="number" id="stitches" value="5000" min="1" step="500" oninput="window.calculatePrice()"> 
+            </div> 
+            <div class="form-group"> 
+                <label for="heads">Machine Configuration</label> 
+                <select id="heads" onchange="window.calculatePrice()"> 
+                    <option value="6" selected>6-Head Production Line</option> 
+                    <option value="12">Dual Multi-Heads (12 Heads Active)</option> 
+                    <option value="1">Single-Head Sample Setup</option> 
+                </select> 
+            </div> 
+            <div class="form-group"> 
+                <label for="hooping">Garment Placement & Type</label> 
+                <select id="hooping" onchange="window.calculatePrice()"> 
+                    <option value="1.5" selected>Standard Flat Framing (Polos, Tees, Hoodies - 1.5 min)</option> 
+                    <option value="2.5">Structured Cap / Headwear Framing (+$1.00 Matrix / +2.5 min)</option> 
+                    <option value="2.5">Heavy Outerwear & Bags (+$1.00 Matrix / +2.5 min)</option> 
+                    <option value="3.5">Specialty Setup (3D Puffy Foam / Metallic Thread - 3.5 min)</option> 
+                </select> 
+            </div> 
+        </div> 
+
+        <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between;"> 
+            <div> 
+                <div class="panel-title">Operational Diagnostics</div> 
+                <div class="metric"> 
+                    <span>Estimated Machine Run Time:</span> 
+                    <strong id="run-time">0 mins</strong> 
+                </div> 
+                <div class="metric"> 
+                    <span>Operator Handling/Hooping Time:</span> 
+                    <strong id="handling-time">0 mins</strong> 
+                </div> 
+                <div class="metric"> 
+                    <span>Total Target Floor Time:</span> 
+                    <strong id="total-time">0 mins</strong> 
+                </div> 
+                <div class="metric" style="border-top: 1px dashed #cbd5e0; margin-top: 15px; padding-top: 10px;"> 
+                    <span>Base Shop Run Cost:</span> 
+                    <span id="break-even">$0.00</span> 
+                </div> 
+            </div> 
+            <div class="grand-total"> 
+                <h3>Target Invoice Quote (Strict Matrix)</h3> 
+                <div class="price-tag" id="total-quote">$0.00</div> 
+                <div class="per-piece" id="piece-quote">$0.00 / piece</div> 
+                <div class="alert-text" id="min-alert">* Rounded to $25.00 Flat Shop Minimum</div> 
+            </div> 
+        </div> 
+    </div> 
+
+    <div class="section-title">Locked System Matrix Matrices</div> 
+    <table class="price-grid"> 
+        <thead> 
+            <tr> 
+                <th>Order Quantity Bracket</th> 
+                <th>Base Minimum Rate</th> 
+                <th>Incremental Scale</th> 
+                <th>Estimated 5k Logo</th> 
+                <th>Estimated 10k Logo</th> 
+            </tr> 
+        </thead> 
+        <tbody> 
+            <tr> 
+                <td class="font-semibold">1 – 5 Pieces</td> 
+                <td colspan="4" class="text-center font-semibold" style="color: #2b6cb0; background-color: #f7fafc;">Subject to $25.00 Flat Shop Minimum</td> 
+            </tr> 
+            <tr> 
+                <td class="font-semibold">6 – 23 Pieces</td> 
+                <td>$4.75 minimum</td> 
+                <td>$0.95 / 1k stitches</td> 
+                <td class="font-semibold">$4.75</td> 
+                <td class="font-semibold">$9.50</td> 
+            </tr> 
+            <tr> 
+                <td class="font-semibold">24 – 71 Pieces</td> 
+                <td>$3.75 minimum</td> 
+                <td>$0.75 / 1k stitches</td> 
+                <td class="font-semibold">$3.75</td> 
+                <td class="font-semibold">$7.50</td> 
+            </tr> 
+            <tr> 
+                <td class="font-semibold">72 – 143 Pieces</td> 
+                <td>$2.75 minimum</td> 
+                <td>$0.55 / 1k stitches</td> 
+                <td class="font-semibold">$2.75</td> 
+                <td class="font-semibold">$5.50</td> 
+            </tr> 
+            <tr> 
+                <td class="font-semibold">144+ Pieces</td> 
+                <td>$2.00 minimum</td> 
+                <td>$0.40 / 1k stitches</td> 
+                <td class="font-semibold">$2.00</td> 
+                <td class="font-semibold">$4.00</td> 
+            </tr> 
+        </tbody> 
+    </table> 
+
+    <table class="price-grid"> 
+        <thead> 
+            <tr> 
+                <th>Name Personalization Format</th> 
+                <th>Wholesale Flat Rate</th> 
+                <th>Mandatory Formatting Requirements</th> 
+            </tr> 
+        </thead> 
+        <tbody> 
+            <tr> 
+                <td class="font-semibold">1-Line Custom Text / Name</td> 
+                <td class="font-semibold" style="color: #2b6cb0; font-size: 11.5pt;">$5.50</td> 
+                <td rowspan="2" style="font-size: 9pt; color: #4a5568; vertical-align: middle; line-height: 1.5;"> 
+                    • Must be explicitly submitted via a formatted <strong>.CSV spreadsheet file</strong> ready for direct text copying and pasting.<br> 
+                    • Typography selections restricted to standard structural sets: <strong>Block, Script, or Times New Roman</strong>.<br> 
+                    • Manual formatting requests or raw data typing bypasses wholesale rates and defaults to retail tiers. 
+                </td> 
+            </tr> 
+            <tr> 
+                <td class="font-semibold">2-Line Custom Text / Name</td> 
+                <td class="font-semibold" style="color: #2b6cb0; font-size: 11.5pt;">$7.50</td> 
+            </tr> 
+        </tbody> 
+    </table> 
+
+    <div class="section-title">Production Terms & Spoilage Rules</div> 
+    <div class="info-grid"> 
+        <div class="info-card"> 
+            <h4>Artwork Vectors & Digitizing</h4> 
+            <ul> 
+                <li>Digitizing services are managed as an isolated, single-instance asset creation setup fee per file layout.</li> 
+                <li>Clients should deliver pure scalable files formatted as high-res vector maps (.AI, .EPS, or vector .PDF).</li> 
+                <li>Third-party pre-digitized files (.DST) are accepted but mandate initial reference sample proofing before production execution.</li> 
+            </ul> 
+        </div> 
+        <div class="info-card"> 
+            <h4>Inventory Receiving & Spoilage</h4> 
+            <ul> 
+                <li>All supplied blanks must land sorted, unpacked, and completely cross-categorized matching packing documentation.</li> 
+                <li>Our operations run under an active <strong>2% technical manufacturer defect allowance</strong> threshold on client inventory.</li> 
+                <li>Total composite error metrics passing the 2% floor mark will issue item credits scaled exactly at contract wholesale purchasing costs.</li> 
+            </ul> 
+        </div> 
+    </div> 
+</div> 
+
+<script> 
+window.calculatePrice = function() { 
+    const qtyField = document.getElementById('quantity');
+    const stitchesField = document.getElementById('stitches');
+    const headsField = document.getElementById('heads');
+    const hoopingField = document.getElementById('hooping');
+
+    if (!qtyField || !stitchesField || !headsField || !hoopingField) return;
+
+    const qty = parseInt(qtyField.value, 10) || 0; 
+    const stitches = parseInt(stitchesField.value, 10) || 0; 
+    const heads = parseInt(headsField.value, 10) || 1; 
+    const hoopingTimePerPiece = parseFloat(hoopingField.value) || 1.5; 
+    const selectedText = hoopingField.options[hoopingField.selectedIndex].text; 
+    
+    const shopRatePerMin = 0.85; 
+    const spm = 500; 
+    const absoluteMinimum = 25.00; 
+
+    if (qty <= 0 || stitches <= 0) { 
+        document.getElementById('run-time').innerText = "0 mins"; 
+        document.getElementById('handling-time').innerText = "0 mins"; 
+        document.getElementById('total-time').innerText = "0 mins"; 
+        document.getElementById('break-even').innerText = "$0.00"; 
+        document.getElementById('total-quote').innerText = "$0.00"; 
+        document.getElementById('piece-quote').innerText = "$0.00 / piece"; 
+        document.getElementById('min-alert').style.display = "none"; 
+        return; 
+    } 
+
+    // --- 1. OPERATIONAL DIAGNOSTICS (Shop floor time - does not dictate invoice) ---
+    const singleRunTimeMinutes = stitches / spm; 
+    const totalMachineCycles = Math.ceil(qty / heads); 
+    const runTimeMinutes = totalMachineCycles * singleRunTimeMinutes; 
+    const handlingTimeMinutes = qty * hoopingTimePerPiece; 
+    const totalTimeMinutes = runTimeMinutes + handlingTimeMinutes; 
+    const breakEvenCost = totalTimeMinutes * shopRatePerMin; 
+
+
+    // --- 2. TARGET INVOICE QUOTE (Strict Matrix Bracket Engine) ---
+    let basePiecePrice = 0;
+    let minPiecePrice = 0;
+
+    if (qty >= 6 && qty <= 23) {
+        basePiecePrice = (stitches / 1000) * 0.95;
+        minPiecePrice = 4.75;
+    } else if (qty >= 24 && qty <= 71) {
+        basePiecePrice = (stitches / 1000) * 0.75;
+        minPiecePrice = 3.75;
+    } else if (qty >= 72 && qty <= 143) {
+        basePiecePrice = (stitches / 1000) * 0.55;
+        minPiecePrice = 2.75;
+    } else if (qty >= 144) {
+        basePiecePrice = (stitches / 1000) * 0.40;
+        minPiecePrice = 2.00;
+    }
+
+    if (basePiecePrice < minPiecePrice) {
+        basePiecePrice = minPiecePrice;
+    }
+
+    if (selectedText.includes("Cap") || selectedText.includes("Heavy")) { 
+        basePiecePrice += 1.00; 
+    } 
+
+    if (selectedText.includes("Specialty")) { 
+        basePiecePrice = basePiecePrice * 1.20; 
+    } 
+
+    let finalCalculatedPrice = basePiecePrice * qty;
+    let usedMinimum = false; 
+    
+    if (finalCalculatedPrice < absoluteMinimum || qty <= 5) { 
+        finalCalculatedPrice = absoluteMinimum; 
+        basePiecePrice = finalCalculatedPrice / qty; 
+        usedMinimum = true; 
+    } 
+
+    // --- 3. PUSH DATA TO UI ---
+    document.getElementById('run-time').innerText = runTimeMinutes.toFixed(1) + " mins"; 
+    document.getElementById('handling-time').innerText = handlingTimeMinutes.toFixed(1) + " mins"; 
+    document.getElementById('total-time').innerText = totalTimeMinutes.toFixed(1) + " mins"; 
+    document.getElementById('break-even').innerText = "$" + breakEvenCost.toFixed(2); 
+    document.getElementById('total-quote').innerText = "$" + finalCalculatedPrice.toFixed(2); 
+    document.getElementById('piece-quote').innerText = "$" + basePiecePrice.toFixed(2) + " / piece"; 
+
+    if (usedMinimum) { 
+        document.getElementById('min-alert').style.display = "block"; 
+    } else { 
+        document.getElementById('min-alert').style.display = "none"; 
+    } 
+};
+
+window.calculatePrice(); 
+</script> 
+</body> 
+</html>
